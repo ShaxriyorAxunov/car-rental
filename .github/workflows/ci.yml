@@ -1,0 +1,112 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+  pull-requests: read
+
+jobs:
+  test:
+    name: Lint va testlar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - name: Lint (flake8)
+        run: flake8 app tests
+      - name: Testlar (pytest)
+        run: pytest -v --junitxml=test-results.xml
+      - name: Test natijalarini saqlash
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test-results.xml
+
+  secret-scan:
+    name: Secret tekshiruvi (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  docker:
+    name: Docker image build (va main'da push)
+    runs-on: ubuntu-latest
+    needs: [test, secret-scan]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Image build
+        run: docker build -t car-rental:${{ github.sha }} .
+      - name: Konteynerni sinash (smoke test)
+        run: |
+          docker run -d --name api -p 5000:5000 car-rental:${{ github.sha }}
+          sleep 5
+          curl --fail http://localhost:5000/health
+      - name: GHCR'ga login
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: GHCR'ga push
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          IMAGE=ghcr.io/$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
+          docker tag car-rental:${{ github.sha }} $IMAGE:latest
+          docker tag car-rental:${{ github.sha }} $IMAGE:${{ github.sha }}
+          docker push $IMAGE:latest
+          docker push $IMAGE:${{ github.sha }}
+
+  deploy:
+    name: Serverga deploy (Render)
+    runs-on: ubuntu-latest
+    needs: [docker]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    environment: production
+    steps:
+      - name: Render deploy'ni ishga tushirish
+        env:
+          DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "RENDER_DEPLOY_HOOK secret qo'shilmagan - deploy o'tkazib yuborildi"; exit 0
+          fi
+          curl --fail -s -X POST "$DEPLOY_HOOK" > /dev/null
+          echo "Deploy boshlandi"
+      - name: Serverdagi ilovani tekshirish (health check)
+        env:
+          APP_URL: ${{ vars.RENDER_URL }}
+        run: |
+          if [ -z "$APP_URL" ]; then echo "RENDER_URL o'zgaruvchisi yo'q - tekshiruv o'tkazib yuborildi"; exit 0; fi
+          # yangi versiya ishga tushishini kutamiz (bepul serverda 1-3 daqiqa)
+          for i in $(seq 1 30); do
+            if curl --fail -s "$APP_URL/health"; then echo; echo "Server ishlayapti: $APP_URL"; exit 0; fi
+            sleep 10
+          done
+          echo "Server javob bermadi"; exit 1
+
+  k8s-validate:
+    name: Kubernetes manifestlarini tekshirish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: kubeconform
+        run: |
+          curl -sSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz
+          ./kubeconform -strict -summary k8s/

@@ -89,8 +89,7 @@ Har bir PR va `main`ga push'da [ci.yml](.github/workflows/ci.yml) ishlaydi:
 
 ## 🌐 Serverga deploy (CD) — Render
 
-Ilova bepul [Render](https://render.com) serverida ishlaydi: **https://car-rental-XXXX.onrender.com/health**
-(havolani o'zingiznikiga almashtiring).
+Ilova bepul [Render](https://render.com) serverida ishlaydi: **https://car-rental-7h5r.onrender.com/health**.
 
 Qanday ishlaydi: `main`ga merge → CI (lint, test, gitleaks, docker) yashil → `deploy` job Render'ning
 **deploy hook**'ini chaqiradi → Render yangi Docker image'ni build qilib ishga tushiradi → CI `/health`ni

@@ -1,0 +1,8 @@
+title = "Car Rental gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Namuna fayllar"
+paths = ['''\.env\.example''']

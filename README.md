@@ -16,9 +16,9 @@ boshqa a'zo review qilib approve beradi (aylanma review).
 |---|---|---|
 | Tech Lead | Shaxriyor Axunov (@ShaxriyorAxunov) | Branch protection, collaborators, merge'lar |
 | Product Owner / Scrum Master | Shaxriyor Axunov (@ShaxriyorAxunov) | Issue'lar, labellar, Project board, [docs/meetings.md](docs/meetings.md) |
-| QA & Code Review Lead | Muhammad Azamov (@AzamovMuhammad) | [PR shabloni](.github/pull_request_template.md), [review checklist](docs/review-checklist.md), [testlar](tests/), PR review'lar |
-| Technical Writer & Security Champion | Muhammad Azamov (@AzamovMuhammad) | [Team charter](docs/team-charter.md), [access.md](docs/access.md), [decisions.md](docs/decisions.md), [SECURITY.md](SECURITY.md) |
-| DevOps / Platform Engineer | shoh31 (@shoh31) | [app/](app/), [Dockerfile](Dockerfile), [CI/CD](.github/workflows/ci.yml), [k8s/](k8s/) |
+| QA & Code Review Lead | Muhammadullo (@AzamovMuhammad) | [PR shabloni](.github/pull_request_template.md), [review checklist](docs/review-checklist.md), [testlar](tests/), PR review'lar |
+| Technical Writer & Security Champion | Muhammadullo (@AzamovMuhammad) | [Team charter](docs/team-charter.md), [access.md](docs/access.md), [decisions.md](docs/decisions.md), [SECURITY.md](SECURITY.md) |
+| DevOps / Platform Engineer | Shohabbos (@shoh31) | [app/](app/), [Dockerfile](Dockerfile), [CI/CD](.github/workflows/ci.yml), [k8s/](k8s/) |
 
 Har bir rol nima qilgani va dalili qayerda ekanligi: [docs/roles.md](docs/roles.md).
 

@@ -1,0 +1,9 @@
+# PR'lar avtomatik shu odamlarga review uchun yuboriladi.
+*                         @ShaxriyorAxunov @AzamovMuhammad
+/app/                     @AzamovMuhammad
+/.github/workflows/       @AzamovMuhammad @ShaxriyorAxunov
+/Dockerfile               @AzamovMuhammad
+/k8s/                     @AzamovMuhammad
+/tests/                   @shoh31
+/docs/                    @ShaxriyorAxunov
+/SECURITY.md              @ShaxriyorAxunov

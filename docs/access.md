@@ -9,7 +9,7 @@
 | Shaxriyor Axunov — Tech Lead, PO | @ShaxriyorAxunov | Admin (owner) | Repo egasi, sozlamalar, merge |
 | Muhammadullo — QA Lead, Tech Writer & Security | @AzamovMuhammad | Write | Testlar, hujjatlar, PR review |
 | Shohabbos — DevOps / Platform Engineer | @shoh31 | Write | Ilova, CI/CD, Docker, k8s |
-| O'qituvchi | @TEACHER_USERNAME | Read | Audit va baholash |
+| O'qituvchi | @MuhammadjonX | Read | Audit va baholash |
 
 **Eng kam huquq tamoyili (least privilege):** faqat Tech Lead Admin. Boshqa a'zolar Write, o'qituvchi Read.
 Branch protection admin'ga ham qo'llanadi ("Do not allow bypassing"), shuning uchun repo egasi ham `main`ga faqat PR orqali yoza oladi.

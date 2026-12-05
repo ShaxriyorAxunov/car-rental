@@ -3,4 +3,4 @@ kind: ConfigMap
 metadata:
   name: car-rental-config
 data:
-  APP_VERSION: "1.0.0"
+  APP_VERSION: "1.1.0"

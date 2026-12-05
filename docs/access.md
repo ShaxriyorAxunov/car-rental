@@ -32,4 +32,4 @@ Har sprint oxirida Security Champion ushbu jadvalni Settings → Collaborators b
 
 | Sana | Kim tekshirdi | Natija |
 |---|---|---|
-| YYYY-MM-DD | Muhammadullo | Jadval va GitHub sozlamalari mos |
+| 2026-12-05 | Muhammadullo | Jadval va GitHub sozlamalari mos |

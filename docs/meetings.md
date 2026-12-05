@@ -38,17 +38,19 @@ Format: 10 daqiqa (yuzma-yuz yoki Telegram). Har bir a'zo:
   **Yechim:** ular "Create new file" orqali alohida qo'shildi; review'da fayllar soni tekshiriladi.
 - **To'siq 3:** Render akkauntiga kirish vaqtincha bloklandi. **Yechim:** deploy hook keyin qo'shiladi; CI hook yo'q bo'lsa deploy'ni o'tkazib yuboradi.
 
-## Stand-up — sana: ____
+## Stand-up — shablon (keyingi stand-up uchun nusxa oling)
 - **Shaxriyor Axunov:**
 - **Muhammadullo:**
 - **Shohabbos:**
 
 ---
 
-## Sprint 1 Review va Retro — sana: ____
-**Bajarildi:** __/14 issue.
+## Sprint 1 Review va Retro — 2026-12-05
+**Bajarildi:** 14/14 issue (hammasi yopilgan), 7 ta PR merge qilindi, ilova Render'da ishlayapti.
 **Yaxshi bo'ldi:** branch himoyasi tekshirilmagan kodni `main`ga kiritmadi; CI har PR'da ishlaydi.
-**Yaxshilash kerak:** har kim faqat o'z akkauntidan ishlashi; fayllar sonini PR'da tekshirish.
+**Yaxshilash kerak:** har kim faqat o'z akkauntidan ishlashi; fayllar sonini PR'da tekshirish;
+PR #21 branch'ida `tests/` yo'qligi uchun CI qizil edi — keyingi safar branch'ni avval `main` bilan yangilab, yashil bo'lgach merge qilamiz.
+Demo vaqtida topildi: gunicorn 2 worker bilan xotiradagi ma'lumot worker'lar orasida bo'linib ketardi → 1 worker + 4 thread (ADR-009).
 **Keyingi sprint:** PostgreSQL, foydalanuvchi autentifikatsiyasi.
 
 > ✏️ Har stand-up'dan keyin shu faylni PR orqali yangilang.

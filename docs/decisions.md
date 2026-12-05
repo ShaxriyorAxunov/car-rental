@@ -53,3 +53,11 @@ Har bir muhim texnik qaror shu yerga yoziladi: kontekst, qaror, oqibat.
 - **Qaror:** Render free web service (Dockerfile'dan build). CI `main`da testlar o'tgandan keyin deploy hook'ni
   chaqiradi va `/health`ni tekshiradi. Hook URL — GitHub Secret `RENDER_DEPLOY_HOOK`, sayt manzili — Variable `RENDER_URL`.
 - **Oqibat:** Har merge avtomatik production'ga chiqadi; test qizil bo'lsa deploy bo'lmaydi. Bepul server uxlab qolishi mumkin.
+
+## ADR-009: gunicorn 1 worker + 4 thread
+- **Sana:** 2026-12-05 · **Kim:** DevOps, QA Lead
+- **Kontekst:** Ma'lumotlar xotirada (ADR-002). 2 ta gunicorn worker'da har birining xotirasi alohida:
+  `POST /cars` bitta worker'ga, `GET /cars` boshqasiga tushsa, mashina "yo'qolib" qoladi (sinovda 10 so'rovdan 6 tasi bo'sh qaytdi).
+- **Qaror:** Dockerfile'da `--workers 1 --threads 4`. Bir jarayon, bir xotira, bir vaqtda 4 ta so'rov.
+- **Oqibat:** Docker va Render'da ma'lumot barqaror. Kubernetes'dagi 2 replika ham alohida xotiraga ega — haqiqiy
+  ishlatish uchun PostgreSQL kerak (keyingi sprint).
